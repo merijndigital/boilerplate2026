@@ -12,9 +12,7 @@ endif;
 
 	<div class="container">
 		<div class="flex flex-col gap-y-12 px-6 lg:px-12">
-			<?php if ( $quote ) : ?>
-				<blockquote class="font-heading text-h4 lg:text-h3"><?php echo $quote; ?></blockquote>
-			<?php endif; ?>
+			<blockquote class="font-heading text-h4 lg:text-h3"><?php echo $quote; ?></blockquote>
 				<?php if ( $author ) : ?>
 				<cite class="text-sm not-italic"><?php echo $author; ?></cite>
 			<?php endif; ?>

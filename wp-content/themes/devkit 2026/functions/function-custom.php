@@ -118,7 +118,7 @@ add_action(
 		// Redirect any user trying to access comments page
 		global $pagenow;
 		if ( 'edit-comments.php' === $pagenow ) {
-			wp_redirect( admin_url() );
+			wp_safe_redirect( admin_url() );
 			exit;
 		}
 		// Remove comments metabox from dashboard
@@ -134,10 +134,10 @@ add_action(
 );
 
 /* -- CLOSE COMMENTS ON THE FRONT-END */
-add_filter( 'comments_open', '__return_false', 20, 2 );
-add_filter( 'pings_open', '__return_false', 20, 2 );
+add_filter( 'comments_open', '__return_false', 20, 0 );
+add_filter( 'pings_open', '__return_false', 20, 0 );
 /* -- HIDE EXISTING COMMENTS */
-add_filter( 'comments_array', '__return_empty_array', 10, 2 );
+add_filter( 'comments_array', '__return_empty_array', 10, 0 );
 /* -- REMOVE COMMENTS PAGE IN MENU */
 add_action(
 	'admin_menu',
@@ -167,9 +167,9 @@ add_action( 'wp_before_admin_bar_render', 'example_admin_bar_remove_logo_and_com
 
 // ADMIN FOOTER MODIFICATION
 function wpse_edit_footer() {
-	add_filter( 'admin_footer_text', 'wpse_edit_text', 11 );
+	add_filter( 'admin_footer_text', 'wpse_edit_text', 11, 0 );
 }
-function wpse_edit_text( $content ) {
+function wpse_edit_text() {
 	return 'Development by Digital impact';
 }
 add_action( 'admin_init', 'wpse_edit_footer' );
@@ -303,7 +303,7 @@ function custom_unregister_tags() {
 }
 add_action( 'init', 'custom_unregister_tags' );
 
-if ( current_user_can( 'editor' ) ) {
+if ( current_user_can( 'edit_others_posts' ) && ! current_user_can( 'manage_options' ) ) {
 	function hide_tools_for_editor() {
 		remove_menu_page( 'tools.php' );
 	}
@@ -414,7 +414,7 @@ add_action( 'admin_menu', 'remove_menus' );
 
 /**
  * Get the thumbnail URL for a YouTube or Vimeo video (oEmbed field).
- * @param string $url The video URL (YouTube or Vimeo)
+ * @param string $input The video URL or oEmbed HTML (YouTube or Vimeo).
  * @return string|false The thumbnail URL, or false if not found
  */
 function get_video_thumbnail_url( $input ) {
@@ -429,15 +429,22 @@ function get_video_thumbnail_url( $input ) {
 	$thumbnail = false;
 	// Vimeo
 	if ( strpos( $url, 'vimeo.com/' ) !== false ) {
-		$path       = parse_url( $url, PHP_URL_PATH );
-		$segments   = explode( '/', trim( $path, '/' ) );
-		$video_id   = $segments[0] ?? null;
+		$path       = wp_parse_url( $url, PHP_URL_PATH );
+		$segments   = explode( '/', trim( (string) $path, '/' ) );
+		$video_id   = $segments[0];
 		$vimeo_hash = $segments[1] ?? null;
 		// Try oEmbed for high-res thumbnail
-		$oembed_url  = 'https://vimeo.com/api/oembed.json?url=' . urlencode( $url ) . '&width=1280';
-		$oembed_json = @file_get_contents( $oembed_url );
-		if ( false !== $oembed_json ) {
-			$embed = json_decode( $oembed_json, true );
+		$oembed_url      = add_query_arg(
+			array(
+				'url'   => $url,
+				'width' => 1280,
+			),
+			'https://vimeo.com/api/oembed.json'
+		);
+		$oembed_response = wp_remote_get( $oembed_url );
+		if ( ! is_wp_error( $oembed_response ) && 200 === wp_remote_retrieve_response_code( $oembed_response ) ) {
+			$oembed_json = wp_remote_retrieve_body( $oembed_response );
+			$embed       = json_decode( $oembed_json, true );
 			if ( ! empty( $embed['thumbnail_url'] ) ) {
 				$thumbnail = $embed['thumbnail_url'];
 			}
@@ -487,7 +494,7 @@ function block_title_sanitized( $block ) {
 	return isset( $block['title'] ) ? sanitize_title( $block['title'] ) . '-block' : 'default-block';
 }
 
-function block_bg_classes( $block = null ) {
+function block_bg_classes() {
 	$background = get_field( 'background' );
 	$bgcolor    = ( $background && 'none' !== $background ) ? $background : '';
 	if ( ! empty( $bgcolor ) ) {

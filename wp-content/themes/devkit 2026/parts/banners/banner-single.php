@@ -6,7 +6,7 @@
 <?php else : ?>
 	<h1>hello</h1>
 	<!-- default single banner -->
-	<section class="banner banner-single-<?php $post_type; ?>">
+	<section class="banner banner-single-<?php echo esc_attr( $post_type ); ?>">
 
 		<div class="relative aspect-[3/2] w-full overflow-hidden md:aspect-[3/1]">
 		<?php

@@ -9,18 +9,20 @@ if ( function_exists( 'acf_register_block_type' ) ) {
 // Styling of gutenberg
 function editor_setup_style() {
 	add_theme_support( 'editor-styles' );
-    add_editor_style([
-        'assets/fonts/fontawesome/css/all.min.css',
-        'style.css',
-        'assets/styling/backend.css'
-    ]);
+	add_editor_style(
+		array(
+			'assets/fonts/fontawesome/css/all.min.css',
+			'style.css',
+			'assets/styling/backend.css',
+		)
+	);
 }
 add_action( 'after_setup_theme', 'editor_setup_style' );
 
 add_action( 'admin_enqueue_scripts', 'load_admin_style' );
 
 function load_admin_style() {
-	wp_enqueue_style( 'admin_css', get_template_directory_uri() . '/assets/styling/backend.css', false, '1.0.0' );
+	wp_enqueue_style( 'admin_css', get_template_directory_uri() . '/assets/styling/backend.css', array(), '1.0.0' );
 }
 
 // Filter block categories when post is provided
@@ -139,16 +141,25 @@ function register_acf_block_types() {
 	);
 
 	foreach ( $blocks as $block ) {
+		$block = array_merge(
+			array(
+				'category'          => 'blocks',
+				'supports'          => array(),
+				'acf_block_version' => 3,
+			),
+			$block
+		);
+
 		acf_register_block_type(
 			array(
-				'name'            => sanitize_title( $block['title'] ),
-				'title'           => $block['title'],
-				'category'        => $block['category'] ?? 'blocks',
-				'render_template' => $block['template'],
-				'mode'            => 'edit',
-				'icon'            => $block['icon'],
-				'supports'        => $block['supports'] ?? array(),
-				'acf_block_version' => $block['acf_block_version'] ?? 3,
+				'name'              => sanitize_title( $block['title'] ),
+				'title'             => $block['title'],
+				'category'          => $block['category'],
+				'render_template'   => $block['template'],
+				'mode'              => 'edit',
+				'icon'              => $block['icon'],
+				'supports'          => $block['supports'],
+				'acf_block_version' => $block['acf_block_version'],
 
 			)
 		);

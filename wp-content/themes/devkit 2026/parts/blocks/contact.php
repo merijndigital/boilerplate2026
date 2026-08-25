@@ -82,7 +82,7 @@ endif;
 				$image = get_field( 'image' );
 				$size  = 'large';
 				if ( $image ) :
-					$imageurl = wp_get_attachment_image_url( $image, $size, '', array( 'class' => '' ) );
+					$imageurl = wp_get_attachment_image_url( (int) $image, $size );
 					?>
 					<img class="rounded-lg" src="<?php echo $imageurl; ?>" alt="<?php echo get_the_title( $image ); ?>">
 

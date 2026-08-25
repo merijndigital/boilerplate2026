@@ -45,14 +45,14 @@ endif;
 				</div>
 				<div class="col-span-12 lg:col-span-6 border">
 
-					<?php gravity_form( 1, false, false, false, '', true ); ?>
+					<?php gravity_form( '1', false, false, false, null, true ); ?>
 				</div>
 			<?php endif; ?>
 
 			<div class="col-span-12 lg:col-span-6">
 				<?php
 				if ( get_field( 'form' ) ) :
-					gravity_form( get_field( 'form' ), false, false, false, '', true );
+					gravity_form( (string) get_field( 'form' ), false, false, false, null, true );
 endif;
 				?>
 				WIP
