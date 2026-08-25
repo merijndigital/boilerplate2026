@@ -79,7 +79,7 @@
 										<div class="grow-0">
 												<?php $cardcontent = get_sub_field( 'card_content' ); ?>
 												<?php if ( $cardcontent ) : ?>
-													<p class="text-white"><?php echo $cardcontent; ?></p>
+												<div class="text-white"><?php echo wp_kses_post( $cardcontent ); ?></div>
 												<?php endif; ?>
 										</div>
 									</div>

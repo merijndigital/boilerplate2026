@@ -1,8 +1,8 @@
 <?php $block = is_array( $block ?? null ) ? $block : array(); ?>
-<section class="<?php echo block_title_sanitized( $block ); ?> <?php echo block_bg_classes(); ?>" id="
+<section class="<?php echo esc_attr( block_title_sanitized( $block ) . ' ' . block_bg_classes() ); ?>" id="
 <?php
 if ( isset( $block['anchor'] ) ) :
-	echo $block['anchor'];
+	echo esc_attr( $block['anchor'] );
 endif;
 ?>
 ">

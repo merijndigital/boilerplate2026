@@ -6,10 +6,10 @@ $title     = get_field( 'title' );
 $subtitle  = get_field( 'subtitle' );
 $select    = get_field( 'select' );
 ?>
-<section class="<?php echo block_title_sanitized( $block ); ?> <?php echo block_bg_classes(); ?>" id="
+<section class="<?php echo esc_attr( block_title_sanitized( $block ) . ' ' . block_bg_classes() ); ?>" id="
 <?php
 if ( isset( $block['anchor'] ) ) :
-	echo $block['anchor'];
+		echo esc_attr( $block['anchor'] );
 endif;
 ?>
 ">
@@ -65,7 +65,7 @@ endif;
 				wp_reset_postdata();
 			else :
 				?>
-				<p>No <?php echo $posttype; ?> found.</p>
+					<p>No <?php echo esc_html( $posttype ); ?> found.</p>
 			<?php endif; ?>
 		<?php elseif ( 'latest' === $selection ) : ?>
 		<div class="flex justify-between gap-5 flex-wrap">
@@ -119,7 +119,7 @@ endif;
 				wp_reset_postdata();
 			else :
 				?>
-				<p>No <?php echo $posttype; ?> found.</p>
+					<p>No <?php echo esc_html( $posttype ); ?> found.</p>
 			<?php endif; ?>
 	<?php else : ?>
 		<!-- selected -->

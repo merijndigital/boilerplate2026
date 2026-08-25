@@ -5,10 +5,10 @@
 <?php $section_subtitle = get_field( 'subtitle' ); ?>
 <?php if ( $video ) : ?>
 
-	<section class="<?php echo block_title_sanitized( $block ); ?> <?php echo block_bg_classes(); ?>" id="
+	<section class="<?php echo esc_attr( block_title_sanitized( $block ) . ' ' . block_bg_classes() ); ?>" id="
 	<?php
 	if ( isset( $block['anchor'] ) ) :
-		echo $block['anchor'];
+			echo esc_attr( $block['anchor'] );
 endif;
 	?>
 	">
@@ -42,7 +42,23 @@ endif;
 									<?php endif; ?>
 									<img class="transition-all object-cover w-full h-full" src="<?php echo esc_url( $video_thumbnail ); ?>" alt="<?php echo esc_attr( $section_title ? $section_title : 'videothumbnail' ); ?>">
 							</button>
-							<?php echo $video; ?>
+								<?php
+								echo wp_kses(
+									$video,
+									array(
+										'iframe' => array(
+											'allow'       => true,
+											'allowfullscreen' => true,
+											'frameborder' => true,
+											'height'      => true,
+											'loading'     => true,
+											'src'         => true,
+											'title'       => true,
+											'width'       => true,
+										),
+									)
+								);
+								?>
 					</div>
 				</div>
 			</div>

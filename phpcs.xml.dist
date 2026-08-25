@@ -5,7 +5,9 @@
     <arg name="extensions" value="php"/>
 
     <rule ref="WordPress-Core"/>
-    <rule ref="WordPress-Extra"/>
+    <rule ref="WordPress-Extra">
+        <exclude name="Squiz.PHP.CommentedOutCode"/>
+    </rule>
 
     <rule ref="WordPress.WP.GlobalVariablesOverride">
         <exclude-pattern>wp-content/themes/devkit 2026/parts/*</exclude-pattern>

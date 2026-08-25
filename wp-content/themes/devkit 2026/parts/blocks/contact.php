@@ -1,10 +1,10 @@
 <?php $block = is_array( $block ?? null ) ? $block : array(); ?>
 WIP contact field from options
 <?php $block_title = is_string( $block['title'] ?? null ) ? $block['title'] : 'contact'; ?>
-<section class=" fade-from-bottom <?php echo sanitize_title( $block_title ); ?>-block" id="
+<section class="fade-from-bottom <?php echo esc_attr( sanitize_title( $block_title ) ); ?>-block" id="
 <?php
 if ( isset( $block['anchor'] ) ) :
-	echo $block['anchor'];
+	echo esc_attr( $block['anchor'] );
 endif;
 ?>
 	">
@@ -14,7 +14,7 @@ endif;
 					<div class="flex flex-col gap-6 rounded px-6 py-8 shadow-custom md:p-10">
 						<?php $form_title = get_field( 'form_title' ); ?>
 						<?php if ( $form_title ) : ?>
-						<h3 class="text-h4"><?php echo $form_title; ?></h3>
+						<h3 class="text-h4"><?php echo esc_html( $form_title ); ?></h3>
 					<?php endif; ?>
 					[gravityform id="1" title="false" description="true" ajax="true"]
 				</div>
@@ -34,7 +34,7 @@ endif;
 
 				<?php if ( get_field( 'text' ) ) : ?>
 					<div class="prose mt-10">
-						<?php echo get_field( 'text' ); ?>
+							<?php echo wp_kses_post( get_field( 'text' ) ); ?>
 					</div>
 				<?php endif; ?>
 
@@ -43,12 +43,12 @@ endif;
 							<h5 class="mb-4 text-h6 lg:text-h5">Adres</h5>
 							<?php $company_name = get_field( 'company_name', 'options' ); ?>
 							<?php if ( $company_name ) : ?>
-								<h6 class="mb-1 lg:text-base"><?php echo $company_name; ?></h6>
+									<h6 class="mb-1 lg:text-base"><?php echo esc_html( $company_name ); ?></h6>
 							<?php endif; ?>
 							<?php $address = get_field( 'address', 'options' ); ?>
 							<?php if ( $address ) : ?>
 							<div class="prose">
-								<?php echo $address; ?>
+									<?php echo wp_kses_post( $address ); ?>
 							</div>
 						<?php endif; ?>
 					</div>
@@ -57,22 +57,22 @@ endif;
 								<h5 class="mb-4 text-h6 lg:text-h5">Contact</h5>
 								<?php $phone = get_field( 'phone', 'options' ); ?>
 								<?php if ( $phone ) : ?>
-									<a class="block text-blue underline transition hover:text-darkblue" href="tel:<?php echo $phone; ?>"><?php echo $phone; ?></a>
+									<a class="block text-blue underline transition hover:text-darkblue" href="<?php echo esc_url( 'tel:' . $phone ); ?>"><?php echo esc_html( $phone ); ?></a>
 								<?php endif; ?>
 
 								<?php $email = get_field( 'email', 'options' ); ?>
 								<?php if ( $email ) : ?>
-									<a class="block text-blue underline transition hover:text-darkblue" href="mailto:<?php echo $email; ?>"><?php echo $email; ?></a>
+									<a class="block text-blue underline transition hover:text-darkblue" href="<?php echo esc_url( 'mailto:' . sanitize_email( $email ) ); ?>"><?php echo esc_html( $email ); ?></a>
 								<?php endif; ?>
 							</div>
 							<?php $openinstijden = get_field( 'Openingstijden', 'options' ); ?>
 							<?php if ( $openinstijden ) : ?>
 							<div class="prose">
-								<?php echo $openinstijden; ?>
+									<?php echo wp_kses_post( $openinstijden ); ?>
 								<?php $starttime = get_field( 'bereikbaarheid_start', 'options' ); ?>
 								<?php $endtime = get_field( 'bereikbaarheid_end', 'options' ); ?>
-								<?php echo $starttime; ?> en
-								<?php echo $endtime; ?>
+									<?php echo esc_html( $starttime ); ?> en
+									<?php echo esc_html( $endtime ); ?>
 							</div>
 							<?php endif; ?>
 					</div>
@@ -84,7 +84,7 @@ endif;
 				if ( $image ) :
 					$imageurl = wp_get_attachment_image_url( (int) $image, $size );
 					?>
-					<img class="rounded-lg" src="<?php echo $imageurl; ?>" alt="<?php echo get_the_title( $image ); ?>">
+					<img class="rounded-lg" src="<?php echo esc_url( $imageurl ); ?>" alt="<?php echo esc_attr( get_the_title( $image ) ); ?>">
 
 				<?php endif; ?>
 

@@ -8,10 +8,10 @@ $section_subtitle = get_field( 'subtitle' );
 
 <?php if ( $tabs ) : ?>
 
-	<section class="<?php echo block_title_sanitized( $block ); ?> <?php echo block_bg_classes(); ?>" id="
+	<section class="<?php echo esc_attr( block_title_sanitized( $block ) . ' ' . block_bg_classes() ); ?>" id="
 	<?php
 	if ( isset( $block['anchor'] ) ) :
-		echo $block['anchor'];
+			echo esc_attr( $block['anchor'] );
 endif;
 	?>
 	">
@@ -55,7 +55,7 @@ endif;
 							while ( have_rows( 'tabs' ) ) :
 								the_row();
 								?>
-								<button type="button" class="p-5 tab-link" data-tab-id="tab-<?php echo $i; ?>"><?php echo get_sub_field( 'tab_title' ); ?></button>
+									<button type="button" class="p-5 tab-link" data-tab-id="tab-<?php echo esc_attr( (string) $i ); ?>"><?php echo esc_html( get_sub_field( 'tab_title' ) ); ?></button>
 														<?php
 														++$i;
 endwhile;
@@ -71,12 +71,12 @@ endwhile;
 							while ( have_rows( 'tabs' ) ) :
 								the_row();
 								?>
-								<div id="tab-<?php echo $j; ?>" class="tab-content" data-tab-id="tab-<?php echo $j; ?>">
-									<h3><?php echo get_sub_field( 'title' ); ?></h3>
+									<div id="tab-<?php echo esc_attr( (string) $j ); ?>" class="tab-content" data-tab-id="tab-<?php echo esc_attr( (string) $j ); ?>">
+										<h3><?php echo esc_html( get_sub_field( 'title' ) ); ?></h3>
 									<?php $text = get_sub_field( 'text' ); ?>
 									<?php if ( $text ) : ?>
 										<div class="user-content">
-																	<?php echo $text; ?>
+																	<?php echo wp_kses_post( $text ); ?>
 										</div>
 									<?php endif; ?>
 								</div>

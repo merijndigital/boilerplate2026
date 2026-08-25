@@ -16,9 +16,10 @@ $link_url    = '';
 $link_title  = '';
 $link_target = '_self';
 if ( $card_link && isset( $card_link['url'], $card_link['title'] ) ) {
-	$link_url    = is_string( $card_link['url'] ) ? $card_link['url'] : '';
-	$link_title  = is_string( $card_link['title'] ) ? $card_link['title'] : '';
-	$link_target = isset( $card_link['target'] ) && is_string( $card_link['target'] ) && '' !== $card_link['target'] ? $card_link['target'] : '_self';
+	$link_url        = is_string( $card_link['url'] ) ? $card_link['url'] : '';
+		$link_title  = is_string( $card_link['title'] ) ? $card_link['title'] : '';
+		$link_target = isset( $card_link['target'] ) && is_string( $card_link['target'] ) && '' !== $card_link['target'] ? $card_link['target'] : '_self';
+		$link_target = in_array( $link_target, array( '_blank', '_self', '_parent', '_top' ), true ) ? $link_target : '_self';
 }
 ?>
 
