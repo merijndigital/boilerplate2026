@@ -1,0 +1,25 @@
+/* Minimal Tailwind-based mobile menu dropdown styles */
+#mobile-menu {
+  @apply w-full bg-white shadow-lg z-40;
+}
+#mobile-menu ul {
+  @apply flex flex-col gap-1 p-2;
+}
+#mobile-menu li {
+  @apply relative;
+}
+#mobile-menu a {
+  @apply block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded transition;
+}
+#mobile-menu .mobile-menu-toggle {
+  @apply absolute right-2 top-1/2 -translate-y-1/2 bg-transparent text-gray-700 px-2 py-1 rounded;
+}
+#mobile-menu ul ul {
+  @apply pl-4 border-l border-gray-200 mt-1 bg-gray-50;
+}
+#mobile-menu ul ul li a {
+  @apply text-gray-600;
+}
+#mobile-menu ul ul.hidden {
+  display: none !important;
+}

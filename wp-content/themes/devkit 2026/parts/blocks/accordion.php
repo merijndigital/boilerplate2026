@@ -1,0 +1,81 @@
+<?php $block = is_array( $block ?? null ) ? $block : array(); ?>
+<?php $tabs = get_field( 'accordion' ); ?>
+<?php $section_title = get_field( 'title' ); ?>
+<?php $section_subtitle = get_field( 'subtitle' ); ?>
+<?php if ( $tabs ) : ?>
+	<section class="<?php echo block_title_sanitized( $block ); ?> <?php echo block_bg_classes(); ?>" id="
+	<?php
+	if ( isset( $block['anchor'] ) ) :
+		echo $block['anchor'];
+endif;
+	?>
+	">
+		<div class="container ">
+			<div class="flex flex-wrap gap-5">
+				<div class="grow-1">
+					<?php
+					get_template_part(
+						'parts/partials/title',
+						'',
+						array(
+							'title_tag'     => 'h2',
+							'title'         => $section_title ? $section_title : '',
+							'titleclass'    => ' ',
+							'subtitle'      => $section_subtitle ? $section_subtitle : '',
+							'subtitleclass' => 'text-lg',
+						)
+					);
+					?>
+				</div>
+				<div class="grow-0">
+					<?php
+					$buttonalignment = get_field( 'button_alignment' ) ?? 'justify-left';
+						get_template_part(
+							'parts/partials/buttons',
+							'',
+							array(
+								'class'          => '',
+								'containerclass' => $buttonalignment . '',
+							)
+						);
+					?>
+				</div>
+			</div>
+			<div class="grid grid-cols-12  gap-builder">
+				<?php if ( have_rows( 'accordion' ) ) : ?>
+					<ul class="col-span-12 accordion-container" >
+						<?php
+						$i = 0;
+						while ( have_rows( 'accordion' ) ) :
+							the_row();
+							?>
+							<?php
+							$accordion_title   = get_sub_field( 'title' );
+							$accordion_content = get_sub_field( 'content' );
+							if ( ! empty( $accordion_title ) && ! empty( $accordion_content ) ) :
+								?>
+							<li class="accordion-item border" id="accordion-item-<?php echo $i; ?>">
+								<button type="button" class="flex gap-builder accordion-link justify-between w-full p-5">
+									<span><?php echo $accordion_title; ?></span>
+									<div class="aspect-square border size-10 relative icon-button">
+										<div class="icon-container  size-3.5 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+										</div>
+									</div>
+								</button>
+								<div class="accordion-content">
+									<div class="user-content p-5">
+										<?php echo $accordion_content; ?>
+									</div>
+								</div>
+							</li>
+								<?php
+							endif;
+							++$i;
+							?>
+							<?php endwhile; ?>
+					</ul>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>

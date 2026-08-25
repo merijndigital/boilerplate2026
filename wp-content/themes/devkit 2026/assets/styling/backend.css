@@ -1,0 +1,46 @@
+body .is-side .selection {
+  width: 100% !important;
+  flex-direction: column !important;
+}
+body .is-side .choices {
+  width: 100% !important;
+  flex-direction: column !important;
+}
+body .is-side .acf-relationship .list {
+  height: 100px !important;
+}
+.acf-field-message .acf-label label {
+  color: black !important;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  margin-bottom: 0px !important;
+}
+.acf-field-message .acf-label label h2 {
+  margin-bottom: 0px !important;
+}
+.acf-field-message .acf-label {
+  margin-bottom: 0 !important;
+}
+
+[aria-label="Block: Banner"] {
+  border: 2px solid black !important;
+}
+
+.acf-field .acf-label {
+  margin-bottom: 0px !important;
+}
+.editor-visual-editor__post-title-wrapper {
+  margin: 0 !important;
+  h1 {
+    margin-bottom: 0 !important;
+    font-size: 2rem !important;
+  }
+}
+body .acf-repeater .acf-table .ui-sortable .acf-row:nth-of-type(even) .acf-row-handle.remove {
+  background: gray !important;
+  color: white !important;
+}
+body .acf-repeater .acf-table .ui-sortable .acf-row:nth-of-type(even) .acf-row-handle.order.ui-sortable-handle {
+  background: gray !important;
+  color: white !important;
+}

@@ -1,0 +1,158 @@
+#mobile-menu {
+  @apply absolute pointer-events-none z-20 w-full opacity-0 border-2 border-red h-full invisible;
+  .mobile-menu-container {
+    @apply h-auto -top-full absolute left-0 right-0 border block pt-[110px];
+  }
+  .overlay {
+    @apply absolute size-full inset-0 -z-1 pointer-events-none;
+  }
+  &.active {
+    @apply opacity-100 pointer-events-auto visible;
+    .mobile-menu-container {
+      @apply top-0 pointer-events-auto;
+    }
+    .overlay {
+      @apply opacity-50 absolute size-full! top-0 h-full -z-10  duration-300 pointer-events-auto cursor-pointer;
+    }
+  }
+}
+
+#mobile-menu-button {
+  @apply relative cursor-pointer;
+  .icon-container {
+    @apply scale-x-100 transition-all duration-300;
+    span {
+      @apply absolute block left-1/2 -translate-x-1/2 w-full h-[1px] bg-black  transition-all duration-300;
+      &:first-child {
+        @apply top-0 -translate-y-1/2;
+      }
+      &:nth-child(2) {
+        @apply top-1/2 -translate-y-1/2;
+      }
+      &:last-child {
+        @apply top-full -translate-y-1/2;
+      }
+    }
+  }
+  &:hover {
+    .icon-container {
+      span {
+        &:nth-child(2) {
+          @apply w-1/2;
+        }
+      }
+    }
+  }
+  &.active {
+    .icon-container {
+      @apply -scale-x-100;
+      span {
+        &:first-child {
+          @apply rotate-45 top-1/2 -translate-y-1/2;
+        }
+        &:nth-child(2) {
+          @apply w-0;
+        }
+        &:last-child {
+          @apply rotate-[-45deg] top-1/2 -translate-y-1/2;
+        }
+      }
+    }
+    &:hover {
+      .icon-container {
+        @apply scale-90;
+      }
+    }
+  }
+}
+
+.stickynav {
+  @apply fixed top-0 w-full left-0 z-100 transition-all duration-500;
+  &.stickybetween {
+    @apply -top-[27px];
+    &.stickyhidden {
+      @apply -top-full;
+    }
+  }
+}
+
+.menu {
+  ul {
+    li {
+      &.current-menu-item > a {
+        @apply text-primary pointer-events-none;
+      }
+    }
+  }
+}
+
+.menu.menu-dropdown {
+  @apply relative;
+  ul {
+    li {
+      @apply relative  flex;
+
+      ul {
+        @apply absolute left-0 top-full min-w-[180px]  bg-white  opacity-0 pointer-events-none transition-all invisible   z-50;
+
+        li {
+          @apply block w-full;
+          a {
+            @apply block px-4 py-4  text-black hover:bg-primary hover:text-white;
+          }
+        }
+      }
+      &:hover > ul,
+      &:focus-within > ul {
+        @apply opacity-100 pointer-events-auto visible;
+      }
+    }
+  }
+  > ul > li > a {
+    @apply px-2 py-4 hover:text-primary transition-colors duration-150;
+  }
+
+  li.menu-item-has-children {
+    & > a {
+      @apply pr-6 gap-2;
+      &:after,
+      &:before {
+        content: "";
+        @apply w-3 h-[1px] block absolute bg-black;
+      }
+      &:before {
+        @apply right-0 top-1/2 -translate-y-1/2 -translate-x-[px];
+      }
+      &:after {
+        @apply rotate-90  right-0 top-1/2 -translate-y-1/2;
+      }
+    }
+  }
+}
+
+.menu.mobile-menu {
+  .menu-item-has-children {
+    > a {
+      @apply w-full block relative;
+      &:before {
+        @apply content-[''] right-0 top-1/2 -translate-y-1/2 absolute w-3 h-[1px] bg-black;
+      }
+      &:after {
+        @apply content-[''] right-0 top-1/2 rotate-90  -translate-y-1/2 absolute w-3 h-[1px] bg-black transition-all;
+      }
+    }
+    ul.sub-menu {
+      @apply max-h-0 opacity-0 transition-all duration-300 gap-5 flex flex-col pointer-events-none;
+    }
+    &.expanded {
+      > a {
+        &:after {
+          @apply rotate-0;
+        }
+      }
+      ul.sub-menu {
+        @apply max-h-[500px] opacity-100 pointer-events-auto mt-5;
+      }
+    }
+  }
+}

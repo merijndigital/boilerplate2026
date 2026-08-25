@@ -1,0 +1,52 @@
+# OS/editor noise
+.DS_Store
+
+# Local/dev files
+local-xdebuginfo.php
+.env
+.env.*
+
+# Hosting/debug utility files
+/fw-flush-cache.php
+/fw-status-check.php
+
+# WordPress core (managed outside this repo)
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/xmlrpc.php
+/index.php
+/license.txt
+/readme.html
+.htaccess
+
+# Sensitive config
+/wp-config.php
+
+# Dependencies
+/node_modules/
+**/node_modules/
+**/vendor/
+
+# Ignore everything in wp-content by default
+/wp-content/*
+
+# Keep themes tracked
+!/wp-content/themes/
+!/wp-content/themes/**
+
+# Ignore default bundled themes
+/wp-content/themes/twenty*/
+/wp-content/themes/**/node_modules/
+/wp-content/themes/**/vendor/
+/wp-content/themes/**/.DS_Store
+
+# Ignore plugins and uploads by default
+/wp-content/plugins/
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+
+# Keep must-use plugins if you use them
+!/wp-content/mu-plugins/
+!/wp-content/mu-plugins/**

@@ -1,0 +1,93 @@
+<?php
+$block            = is_array( $block ?? null ) ? $block : array();
+$tabs             = get_field( 'tabs' ) ?? '';
+$section_title    = get_field( 'title' );
+$section_subtitle = get_field( 'subtitle' );
+?>
+<?php // $textside = get_field('text_side') ?: 'right'; ?>
+
+<?php if ( $tabs ) : ?>
+
+	<section class="<?php echo block_title_sanitized( $block ); ?> <?php echo block_bg_classes(); ?>" id="
+	<?php
+	if ( isset( $block['anchor'] ) ) :
+		echo $block['anchor'];
+endif;
+	?>
+	">
+		<div class="container ">
+			<div class="flex flex-wrap gap-5">
+				<div class="grow-1">
+					<?php
+					get_template_part(
+						'parts/partials/title',
+						'',
+						array(
+							'title_tag'     => 'h2',
+							'title'         => $section_title ? $section_title : '',
+							'titleclass'    => ' ',
+							'subtitle'      => $section_subtitle ? $section_subtitle : '',
+							'subtitleclass' => 'text-lg',
+						)
+					);
+					?>
+				</div>
+				<div class="grow-0">
+					<?php
+						$buttonalignment = get_field( 'button_alignment' ) ?? 'justify-left';
+						get_template_part(
+							'parts/partials/buttons',
+							'',
+							array(
+								'class'          => '',
+								'containerclass' => $buttonalignment . '',
+							)
+						);
+					?>
+				</div>
+			</div>
+			<div class="tab-container grid grid-cols-12 gap-builder">
+				<div class="col-span-6">
+					<?php if ( have_rows( 'tabs' ) ) : ?>
+						<div class="tab-link-container flex gap-5 ">
+							<?php
+							$i = 0;
+							while ( have_rows( 'tabs' ) ) :
+								the_row();
+								?>
+								<button type="button" class="p-5 tab-link" data-tab-id="tab-<?php echo $i; ?>"><?php echo get_sub_field( 'tab_title' ); ?></button>
+														<?php
+														++$i;
+endwhile;
+							?>
+						</div>
+					<?php endif; ?>
+				</div>
+				<div class="col-span-6">
+					<?php if ( have_rows( 'tabs' ) ) : ?>
+						<div class="tab-content-container">
+							<?php
+							$j = 0;
+							while ( have_rows( 'tabs' ) ) :
+								the_row();
+								?>
+								<div id="tab-<?php echo $j; ?>" class="tab-content" data-tab-id="tab-<?php echo $j; ?>">
+									<h3><?php echo get_sub_field( 'title' ); ?></h3>
+									<?php $text = get_sub_field( 'text' ); ?>
+									<?php if ( $text ) : ?>
+										<div class="user-content">
+																	<?php echo $text; ?>
+										</div>
+									<?php endif; ?>
+								</div>
+														<?php
+														++$j;
+endwhile;
+							?>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>

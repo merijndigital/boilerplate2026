@@ -1,0 +1,94 @@
+/* tabstyling */
+.tab-container {
+  .tab-link {
+    @apply bg-transparent pointer-events-auto cursor-pointer;
+    &.active {
+      @apply bg-primary pointer-events-none;
+    }
+  }
+  .tab-content {
+    @apply hidden;
+    &.active {
+      @apply block;
+    }
+  }
+}
+/* accordionstyling */
+.accordion-container {
+  .accordion-item {
+    .accordion-link {
+      @apply cursor-pointer bg-primary/50 transition-all;
+      .icon-button {
+        .icon-container {
+          @apply transition-all;
+          &:before,
+          &:after {
+            @apply content-[''] w-full h-[1px] bg-black absolute transition-all;
+          }
+          &:before {
+            @apply left-1/2 -translate-x-1/2 -translate-y-1/2 top-1/2;
+          }
+          &:after {
+            @apply left-1/2 -translate-x-1/2 -translate-y-1/2 top-1/2 rotate-90;
+          }
+        }
+      }
+      &:hover {
+        @apply bg-primary/20;
+        .icon-button {
+          .icon-container {
+            @apply rotate-45;
+            &:before {
+              @apply left-1/2 -translate-x-1/2 -translate-y-1/2 top-full;
+            }
+            &:after {
+              @apply left-full -translate-x-1/2 -translate-y-1/2 top-1/2 rotate-90;
+            }
+          }
+        }
+      }
+    }
+    .accordion-content {
+      @apply opacity-10 max-h-0 pointer-events-none transition-all;
+    }
+    &.active {
+      .accordion-link {
+        @apply bg-primary/80;
+        .icon-button {
+          .icon-container {
+            @apply rotate-0;
+            &:before {
+              @apply top-1/2;
+            }
+            &:after {
+              @apply left-1/2 w-0;
+            }
+          }
+        }
+        &:hover {
+          @apply bg-primary/20;
+          .icon-button {
+            .icon-container {
+              @apply -rotate-135;
+              &:before {
+                @apply top-full;
+              }
+              &:after {
+                @apply left-full w-full;
+              }
+            }
+          }
+        }
+      }
+      .accordion-content {
+        @apply opacity-100 max-h-full pointer-events-auto;
+      }
+    }
+  }
+}
+/* other components */
+.video-container {
+  iframe {
+    @apply absolute inset-0 size-full z-0;
+  }
+}

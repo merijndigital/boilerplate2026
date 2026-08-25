@@ -1,0 +1,26 @@
+{
+  "dependencies" : {
+    "swiper" : "^12.1.0",
+    "@tailwindcss\/postcss" : "^4.1.11"
+  },
+  "name" : "codekit-project",
+  "scripts" : {
+
+  },
+  "devDependencies" : {
+    "autoprefixer" : "^10.4.21",
+    "postcss" : "^8.5.3",
+    "tailwindcss" : "^4.1.8"
+  },
+  "description" : "CodeKit created this starter package.json file. You should customize it appropriately. (If you intend to publish this project on npm, add an entry in the 'repository' field and remove the 'private' attribute, below.)",
+  "private" : true,
+  "repository" : {
+
+  },
+  "version" : "1.0.0",
+  "license" : "UNLICENSED",
+  "author" : "",
+  "optionalDependencies" : {
+
+  }
+}

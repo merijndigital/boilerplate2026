@@ -1,0 +1,16 @@
+parameters:
+    level: 5
+    paths:
+        - 'wp-content/themes/devkit 2026'
+    scanFiles:
+        - 'wp-content/themes/devkit 2026/vendor/php-stubs/wordpress-stubs/wordpress-stubs.php'
+        - wp-content/plugins/advanced-custom-fields-pro/includes/api/api-template.php
+        - wp-content/plugins/advanced-custom-fields-pro/pro/blocks.php
+        - wp-content/plugins/advanced-custom-fields-pro/includes/local-fields.php
+        - wp-content/plugins/advanced-custom-fields-pro/includes/acf-field-group-functions.php
+
+    excludePaths:
+        - */vendor/*
+        - */node_modules/*
+        - */dist/*
+        - */build/*

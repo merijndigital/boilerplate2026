@@ -1,0 +1,36 @@
+.group {
+  &:hover,
+  &:focus {
+    .button {
+      @apply bg-black text-white;
+      &.button-secondary {
+        @apply bg-primary text-black;
+      }
+      &.button-secondary {
+        @apply bg-primary text-white;
+      }
+    }
+  }
+}
+.button,
+button {
+  @apply bg-primary px-5 py-2.5 border-2 border-transparent transition-all inline-flex cursor-pointer;
+  &:hover,
+  &:focus {
+    @apply bg-black text-white;
+  }
+  &.button-secondary {
+    @apply bg-black text-white;
+    &:hover,
+    &:focus {
+      @apply bg-primary text-black;
+    }
+  }
+  &.button-outline {
+    @apply bg-transparent border-primary text-primary;
+    &:hover,
+    &:focus {
+      @apply bg-primary text-white;
+    }
+  }
+}

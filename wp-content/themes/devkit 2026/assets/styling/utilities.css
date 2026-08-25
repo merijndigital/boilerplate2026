@@ -1,0 +1,21 @@
+@utility gap-default {
+  @apply gap-5 lg:gap-10;
+}
+@utility container {
+  @apply px-5 lg:px-10 max-w-[1140px] mx-auto;
+  &.container-full {
+    @apply max-w-full lg:px-12;
+  }
+}
+@utility p-custom {
+  @apply p-5 lg:p-7.5;
+}
+@utility scroll-lock {
+  @apply w-full h-full overflow-hidden;
+}
+@utility scroll-unlock {
+  @apply w-full h-full overflow-visible;
+}
+@utility absolute-center-center {
+  @apply absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2;
+}

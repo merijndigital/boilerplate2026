@@ -1,0 +1,23 @@
+{
+    "name": "merijnvanleeuwen/public",
+    "autoload": {
+        "psr-4": {
+            "Merijnvanleeuwen\\Public\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Merijn van Leeuwen",
+            "email": "merijn@digitalimpact.nl"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.0",
+        "phpstan/phpstan": "^2.1"
+    }
+}

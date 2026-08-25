@@ -1,0 +1,80 @@
+html {
+  /* @apply scroll-smooth; */
+  @apply min-h-svh;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+•⁠ {
+  @apply scroll-mt-[var(--scroll-margin-top)];
+}
+
+body {
+  @apply bg-background h-screen overflow-x-hidden! antialiased;
+  @apply flex flex-col h-full min-h-svh;
+
+  &.mobile-menu-active {
+    @apply scroll-lock lg:scroll-unlock;
+  }
+}
+
+body {
+  @apply text-body font-body;
+}
+
+header,
+footer {
+  @apply shrink-0 grow-0;
+}
+
+main {
+  @apply items-stretch flex-shrink-0 flex-grow relative pt-[110px];
+
+  > * {
+    @apply w-full;
+  }
+}
+
+section {
+  @apply my-14 lg:my-20;
+  &.banner {
+    @apply my-0!;
+  }
+
+  &.section-bg {
+    @apply py-14 lg:py-20 my-0! text-white;
+    + .section-bg {
+      @apply pt-0!;
+    }
+  }
+}
+
+/* Accessibility defaults */
+/* :focus {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+} */
+
+:focus-visible {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+}
+
+[tabindex="-1"]:focus {
+  @apply outline-none;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1  focus-visible:ring-offset-transparent;
+}
+
+[aria-disabled="true"],
+:disabled {
+  @apply opacity-50 pointer-events-none;
+}

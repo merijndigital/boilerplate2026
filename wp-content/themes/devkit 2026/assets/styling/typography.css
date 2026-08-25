@@ -1,0 +1,173 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-heading text-primary;
+}
+
+h1 {
+  @apply text-3xl lg:text-h1;
+}
+
+h2 {
+  @apply text-2xl lg:text-h2;
+}
+
+h3 {
+  @apply text-xl lg:text-h3;
+}
+
+h4 {
+  @apply text-lg lg:text-h4;
+}
+
+h5 {
+  @apply text-base lg:text-h5;
+}
+
+h6 {
+  @apply text-sm lg:text-h6;
+}
+
+.user-content {
+  :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, .video-container, figure, pre, hr, table) {
+    @apply mt-[var(--mt-text)];
+  }
+
+  :is(h1, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, .video-container, pre, hr, table) + p {
+    @apply mt-[calc(var(--mt-text)/1.5)];
+  }
+
+  a:not([class]) {
+    @apply text-primary underline transition;
+
+    &:hover {
+      @apply text-body;
+    }
+  }
+
+  &:not([class*="list"]) ul:not([class]),
+  ol:not([class]) {
+    @apply list-none flex flex-col gap-3;
+
+    &:has(li > ul) {
+      @apply gap-6;
+    }
+  }
+
+  &:not([class*="list"]) ul:not([class]) {
+    @apply ml-0 list-none flex flex-col;
+
+    li {
+      @apply relative pl-4;
+
+      > p {
+        @apply mt-0;
+      }
+
+      > ul {
+        @apply mt-4;
+      }
+
+      &:before {
+        @apply content-[''] absolute left-0 top-2 size-[6px] bg-body rounded-full;
+      }
+    }
+  }
+
+  ol:not([class]) {
+    @apply [counter-reset:custom-counter];
+
+    > ul,
+    :not(:first-child) {
+      @apply mt-2;
+    }
+
+    > li {
+      @apply relative [counter-increment:custom-counter];
+
+      &:before {
+        @apply [content:counter(custom-counter)"."] inline-block font-semibold w-5;
+      }
+
+      ul,
+      ol {
+        @apply ml-5!;
+      }
+    }
+  }
+}
+
+table {
+  @apply w-full border-collapse;
+
+  th {
+    @apply bg-primary/70 text-body border-b border-body/40 pr-4 py-3 text-left font-semibold;
+  }
+
+  tr {
+    @apply text-body;
+
+    &:not(:last-child) {
+      @apply border-b border-body/20;
+    }
+  }
+
+  td {
+    @apply pr-4 py-3;
+  }
+}
+
+figcaption {
+  @apply text-body/40 text-xs mt-2;
+}
+
+pre {
+  @apply bg-slate-800 text-white rounded-lg p-4 overflow-x-auto;
+
+  &::-webkit-scrollbar {
+    @apply size-2;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-white/30 rounded-full;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply bg-white/10 rounded-full;
+  }
+}
+
+code:not(pre > code) {
+  @apply bg-gray-100 text-gray-800 px-1 py-0.5 rounded;
+}
+
+hr {
+  @apply border-gray-300;
+}
+
+dl {
+  @apply mb-4;
+}
+
+dt {
+  @apply font-semibold;
+}
+
+dd {
+  @apply ml-6 mb-2;
+}
+
+blockquote {
+  @apply border-l-4 border-primary bg-primary/10 italic px-6 py-3 rounded-r;
+}
+
+::selection {
+  @apply bg-primary/50;
+}
+
+mark {
+  @apply bg-primary/50 text-body;
+}

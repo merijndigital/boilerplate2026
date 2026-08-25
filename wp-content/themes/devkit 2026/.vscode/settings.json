@@ -1,0 +1,21 @@
+{
+  "liveServer.settings.port": 5501,
+
+  "intelephense.includePaths": [
+    "${workspaceFolder}/../../../wp-includes",
+    "${workspaceFolder}/../../plugins/advanced-custom-fields-pro"
+    "${workspaceFolder}/../../plugins",
+  ],
+  // You might also want to ensure this is set to false to avoid basic PHP suggestions from VS Code itself
+  "php.suggest.basic": false,
+  // Optional: Intelephense has some built-in stubs for core WP, good to make sure it's enabled.
+  // "intelephense.stubs": [
+  //   "wordpress", // This tells Intelephense to use its built-in WP stubs
+  //   "standard",
+
+  //   "mysqli",
+  //   "PDO",
+  //   "json"
+  //   // Add other standard PHP extensions you use, if necessary
+  // ]
+}
