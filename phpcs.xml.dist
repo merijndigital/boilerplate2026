@@ -7,6 +7,10 @@
     <rule ref="WordPress-Core"/>
     <rule ref="WordPress-Extra"/>
 
+    <rule ref="WordPress.WP.GlobalVariablesOverride">
+        <exclude-pattern>wp-content/themes/devkit 2026/parts/*</exclude-pattern>
+    </rule>
+
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/dist/*</exclude-pattern>

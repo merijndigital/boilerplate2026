@@ -29,7 +29,7 @@
 	}
 	?>
 	</title>
-	<meta name="description" content="<?php echo bloginfo( 'description' ); ?>" />
+	<meta name="description" content="<?php echo esc_attr( get_bloginfo( 'description' ) ); ?>" />
 	<?php wp_head(); ?>
 </head>
 
@@ -77,7 +77,7 @@ link
 	<div id="header-main">
 		<div class="container-full container flex items-center justify-between">
 			<a class="" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" >
-				<img src="<?php echo get_template_directory_uri(); ?>/assets/images/logo.svg" alt="<?php bloginfo( 'name' ); ?> Logo" width="150px">
+				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.svg' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> Logo" width="150px">
 			</a>
 
 			<nav class="menu menu-dropdown hidden lg:block">

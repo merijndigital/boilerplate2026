@@ -7,7 +7,7 @@
 			<?php $banner_subtitle = get_field( 'subtitle' ); ?>
 			<?php $banner_text = get_field( 'text' ); ?>
 			<?php if ( $video ) : ?>
-				<div class="video-container" data-video-src="<?php echo $video; ?>"></div>
+				<div class="video-container" data-video-src="<?php echo esc_url( $video ); ?>"></div>
 			<?php endif; ?>
 
 				<?php
@@ -21,7 +21,7 @@
 					<?php if ( $vertical_align ) : ?>
 						<style>
 						.valign{
-							object-position: 0 <?php echo $vertical_align; ?>%;
+							object-position: 0 <?php echo esc_attr( (string) min( 100, max( 0, (float) $vertical_align ) ) ); ?>%;
 						}
 						</style>
 					<?php endif; ?>
@@ -57,7 +57,7 @@
 					);
 					?>
 				<?php if ( $banner_text ) : ?>
-					<?php echo $banner_text; ?>
+					<?php echo wp_kses_post( $banner_text ); ?>
 				<?php endif; ?>
 			<?php
 			$buttonalignment = get_field( 'button_alignment' ) ?? 'justify-left';

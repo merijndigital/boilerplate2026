@@ -44,3 +44,38 @@ body .acf-repeater .acf-table .ui-sortable .acf-row:nth-of-type(even) .acf-row-h
   background: gray !important;
   color: white !important;
 }
+
+/* Swiper is not initialized in Gutenberg, but its slides should still be
+ * displayed horizontally in ACF block previews. */
+.editor-styles-wrapper .swiper-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 20px;
+}
+
+/* Absolutely positioned slide content has no intrinsic width without Swiper.
+ * Give carousel previews a useful width without needing editor JavaScript. */
+.editor-styles-wrapper :is(.swiper-imageslider, .swiper-nieuws, .navswiper-nav) .swiper-slide {
+  flex: 0 0 min(100%, 320px);
+  width: min(100%, 320px);
+  min-width: 0;
+}
+
+/* The main navigation slides represent full panels rather than cards. */
+.editor-styles-wrapper .navswiper-main .swiper-wrapper {
+  gap: 0;
+}
+
+.editor-styles-wrapper .navswiper-main .swiper-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Make block boundaries visible and easier to select in Gutenberg. */
+.editor-styles-wrapper .wp-block {
+  outline: 1px dashed #8c8f94;
+  outline-offset: -1px;
+}

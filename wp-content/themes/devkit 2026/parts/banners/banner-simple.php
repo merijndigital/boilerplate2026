@@ -23,7 +23,7 @@
 			);
 			?>
 			<?php if ( $banner_text ) : ?>
-					<?php echo $banner_text; ?>
+						<?php echo wp_kses_post( $banner_text ); ?>
 			<?php endif; ?>
 				<?php
 				get_template_part(
@@ -43,7 +43,7 @@
 		<?php if ( $valign ) : ?>
 			<style>
 				.valign{
-					object-position: 0 <?php echo $valign; ?>%;
+					object-position: 0 <?php echo esc_attr( (string) min( 100, max( 0, (float) $valign ) ) ); ?>%;
 				}
 			</style>
 		<?php endif; ?>
