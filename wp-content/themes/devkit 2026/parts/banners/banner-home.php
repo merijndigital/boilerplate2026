@@ -1,4 +1,4 @@
-<section class="banner banner-home mt-0  relative">
+<section class="banner banner-home mt-0  relative border border-purple-500">
 		<div class="max-h-svh relative flex aspect-video min-h-[500px] w-full flex-col">
 			<div class="size-full  absolute inset-0 overflow-hidden">
 			<?php $video = get_field( 'video' ); ?>
@@ -27,7 +27,7 @@
 					<?php endif; ?>
 					<?php
 						$image_display = 'object-cover';
-						$attributes    = array(
+					$attributes    = array(
 							'class'   => $image_display . ' absolute-center-center valign size-full',
 							'alt'     => get_the_title( $image_id ),
 							'title'   => get_the_title( $image_id ),

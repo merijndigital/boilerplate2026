@@ -9,6 +9,30 @@ body .is-side .choices {
 body .is-side .acf-relationship .list {
   height: 100px !important;
 }
+
+/* Stack ACF fields in Gutenberg's narrow settings sidebar. Keep configured
+ * wrapper widths available in the ACF v3 expanded-editing modal. */
+.interface-complementary-area .acf-block-panel .acf-fields {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.interface-complementary-area .acf-block-panel .acf-fields > .acf-field {
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+}
+
+/* Fallback minimums; TinyMCE's initial inline height is configured in PHP. */
+.acf-field-wysiwyg .acf-editor-wrap[data-toolbar="basic"] iframe {
+  min-height: 50px;
+}
+
+.acf-field-wysiwyg .acf-editor-wrap:not([data-toolbar="basic"]) iframe {
+  min-height: 10px;
+}
+
 .acf-field-message .acf-label label {
   color: black !important;
   font-size: 1rem;
@@ -36,6 +60,28 @@ body .is-side .acf-relationship .list {
     font-size: 2rem !important;
   }
 }
+
+/* Gutenberg's unlayered editor defaults otherwise override the layered theme
+ * typography and link colors rendered inside ACF v3 block previews. */
+.editor-styles-wrapper .acf-block-preview {
+  color: var(--color-body, #000);
+  font-family: var(--font-body, Helvetica, sans-serif);
+}
+
+.editor-styles-wrapper .acf-block-preview :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-primary, #3876bb);
+  font-family: var(--font-heading, Roboto, Arial, Helvetica, sans-serif);
+}
+
+.editor-styles-wrapper .acf-block-preview .text-white {
+  color: var(--color-white, #fff);
+}
+
+.editor-styles-wrapper .acf-block-preview .button {
+  color: inherit;
+  font-family: inherit;
+}
+
 body .acf-repeater .acf-table .ui-sortable .acf-row:nth-of-type(even) .acf-row-handle.remove {
   background: gray !important;
   color: white !important;

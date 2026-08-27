@@ -31,7 +31,9 @@ The editable entry point is `wp-content/themes/devkit 2026/assets/styling/input.
 - `utilities.css` for project utilities.
 - `header.css` and `footer.css` for shell-specific styling.
 
-Use existing Tailwind utilities and the tokens declared in the `@theme` section of `input.css`. Add a reusable visual pattern to the appropriate source CSS file rather than repeatedly using long arbitrary-value utility strings.
+Use existing Tailwind utilities and the tokens declared in the `@theme` section of `input.css`. Follow `docs/TAILWIND.md` for utility-first markup, semantic colors, Figma value mapping, arbitrary values, dynamic classes, and component CSS decisions.
+
+Write Tailwind utilities directly in editable PHP/HTML markup by default. In this project, “inline Tailwind” means classes in `class=""`; it does not mean HTML `style=""` attributes. Add a reusable visual pattern to the appropriate source CSS file rather than repeatedly using long arbitrary-value utility strings.
 
 Do not edit `style.css` or `style.css.map` directly; CodeKit generates them from `input.css`. The user handles compilation.
 

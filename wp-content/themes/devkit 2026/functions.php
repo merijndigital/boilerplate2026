@@ -2,6 +2,7 @@
 require_once get_template_directory() . '/functions/function-scripts.php';
 require_once get_template_directory() . '/functions/function-acf.php';
 require_once get_template_directory() . '/functions/function-custom.php';
+require_once get_template_directory() . '/functions/function-post-types.php';
 
 // add_filter('gform_disable_form_theme_css', '__return_true');
 // add_filter('gform_disable_form_css', '__return_true');

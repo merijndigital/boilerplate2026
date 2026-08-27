@@ -1,5 +1,5 @@
 #mobile-menu {
-  @apply absolute pointer-events-none z-20 w-full opacity-0 border-2 border-red h-full invisible;
+  @apply absolute pointer-events-none z-20 w-full opacity-0 border-2  h-full invisible;
   .mobile-menu-container {
     @apply h-auto -top-full absolute left-0 right-0 border block pt-[110px];
   }

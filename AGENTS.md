@@ -9,11 +9,16 @@ This repository contains a local WordPress installation. The active custom theme
 Start every task by reading `docs/PROJECT.md`. Also read the relevant focused guide:
 
 - PHP, CSS, JavaScript, or general theme work: `docs/DEVELOPMENT.md`
+- Tailwind utility and token decisions: `docs/TAILWIND.md`
 - ACF block work: `docs/ACF-BLOCKS.md`
 - ACF field groups and Local JSON changes: `docs/ACF-JSON.md`
 - Figma or visual implementation: `docs/DESIGN-SYSTEM.md`
 - Markup and interaction work: `docs/ACCESSIBILITY.md`
 - Building and validation: `docs/WORKFLOW.md`
+
+Repository skill for ACF block creation, updates, refactoring, and review:
+
+- `.agents/skills/wp-acf-blocks/SKILL.md`
 
 ## Working rules
 

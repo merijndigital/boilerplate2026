@@ -437,7 +437,6 @@
     --color-blue: #3876bb;
     --color-green: #24b867;
     --color-red: #e70505;
-    --color-orange: #df7f26;
     --color-primary: var(--color-blue);
     --color-secondary: var(--color-green);
     --color-body: var(--color-black);
@@ -658,6 +657,12 @@
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
   }
+  .left-\[-5px\] {
+    left: -5px;
+  }
+  .left-\[-19px\] {
+    left: -19px;
+  }
   .left-full {
     left: 100%;
   }
@@ -798,6 +803,9 @@
   .ml-6 {
     margin-left: calc(var(--spacing) * 6);
   }
+  .ml-\[19px\] {
+    margin-left: 19px;
+  }
   .block {
     display: block;
   }
@@ -860,6 +868,10 @@
     width: 6px;
     height: 6px;
   }
+  .size-\[54px\] {
+    width: 54px;
+    height: 54px;
+  }
   .size-full {
     width: 100%;
     height: 100%;
@@ -873,6 +885,9 @@
   }
   .h-\[1px\] {
     height: 1px;
+  }
+  .h-\[47px\] {
+    height: 47px;
   }
   .h-\[100px\] {
     height: 100px;
@@ -930,6 +945,9 @@
   }
   .w-3 {
     width: calc(var(--spacing) * 3);
+  }
+  .w-\[28px\] {
+    width: 28px;
   }
   .w-\[200px\] {
     width: 200px;
@@ -1061,6 +1079,9 @@
       gap: calc(var(--spacing) * 10);
     }
   }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
@@ -1146,8 +1167,8 @@
   .border-primary {
     border-color: var(--color-primary);
   }
-  .border-red {
-    border-color: var(--color-red);
+  .border-purple-500 {
+    border-color: var(--color-purple-500);
   }
   .border-transparent {
     border-color: transparent;
@@ -1278,11 +1299,11 @@
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
   }
+  .py-0 {
+    padding-block: 0px;
+  }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
-  }
-  .py-2\.5 {
-    padding-block: calc(var(--spacing) * 2.5);
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
@@ -1313,6 +1334,9 @@
   }
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
+  }
+  .pl-\[46px\] {
+    padding-left: 46px;
   }
   .text-center {
     text-align: center;
@@ -1374,6 +1398,20 @@
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
+  .text-\[20px\] {
+    font-size: 20px;
+  }
+  .text-\[28px\] {
+    font-size: 28px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
@@ -1393,11 +1431,20 @@
       color: color-mix(in oklab, var(--color-body) 40%, transparent);
     }
   }
+  .text-body\/70 {
+    color: color-mix(in srgb, #000 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-body) 70%, transparent);
+    }
+  }
   .text-gray-800 {
     color: var(--color-gray-800);
   }
   .text-primary {
     color: var(--color-primary);
+  }
+  .text-secondary {
+    color: var(--color-secondary);
   }
   .text-white {
     color: var(--color-white);
@@ -2047,7 +2094,7 @@
           position: absolute;
           height: 1px;
           width: 100%;
-          background-color: var(--color-black);
+          background-color: var(--color-body);
           transition-property: all;
           transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
           transition-duration: var(--tw-duration, var(--default-transition-duration));
@@ -2214,7 +2261,6 @@
   width: 100%;
   border-style: var(--tw-border-style);
   border-width: 2px;
-  border-color: var(--color-red);
   opacity: 0%;
   .mobile-menu-container {
     position: absolute;
@@ -2617,6 +2663,10 @@
   inherits: false;
   initial-value: 100%;
 }
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-font-weight {
   syntax: "*";
   inherits: false;
@@ -2839,6 +2889,7 @@
       --tw-gradient-from-position: 0%;
       --tw-gradient-via-position: 50%;
       --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
       --tw-font-weight: initial;
       --tw-shadow: 0 0 #0000;
       --tw-shadow-color: initial;
@@ -2882,5 +2933,3 @@
     }
   }
 }
-
-/*# sourceMappingURL=style.css.map */

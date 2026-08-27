@@ -209,67 +209,32 @@ add_action( 'init', 'disable_emojis' );
 //     }
 // } );
 
-function apply_wysiwyg_modifications() {
+/**
+ * Set a compact initial height for ACF WYSIWYG editors.
+ *
+ * ACF disables TinyMCE autoresize by default. Keep that behavior and change
+ * only the initial height so repeated block initialization cannot grow the
+ * editor on every focus event.
+ */
+function devkit_set_acf_wysiwyg_height() {
 	?>
-	<style>
-		.acf-editor-wrap[data-toolbar="basic"] iframe {
-			min-height: 50px;
-		}
-		.acf-editor-wrap:not([data-toolbar="basic"]) iframe {
-			min-height: 100px;
-		}
-		.acf-field-wysiwyg {
-			min-height: 100px !important;
-		}
-	</style>
 	<script>
-		document.addEventListener('DOMContentLoaded', function() {
-			if (window.acf && acf.add_filter && acf.add_action) {
-				acf.add_filter('wysiwyg_tinymce_settings', function(mceInit) {
-					mceInit.wp_autoresize_on = true;
-					return mceInit;
-				});
-				acf.add_action('wysiwyg_tinymce_init', function(ed) {
-					var wrap = ed.iframeElement ? ed.iframeElement.closest('.acf-editor-wrap') : null;
-					if (wrap && wrap.getAttribute('data-toolbar') === 'basic') {
-						ed.settings.autoresize_min_height = 50;
-					} else {
-						ed.settings.autoresize_min_height = 100;
-					}
-					var iframes = document.querySelectorAll('.acf-editor-wrap iframe');
-					iframes.forEach(function(iframe) {
-						var parent = iframe.closest('.acf-editor-wrap');
-						if (parent && parent.getAttribute('data-toolbar') === 'basic') {
-							iframe.style.height = '50px';
-						} else {
-							iframe.style.height = '110px';
-						}
-						// Add margin fix for first and last child in iframe body#tinymce
-						try {
-							var doc = iframe.contentDocument || iframe.contentWindow.document;
-							var body = doc && doc.getElementById('tinymce');
-							if (body) {
-								var children = Array.from(body.children).filter(function(el) {
-									return el.nodeType === 1 && el.tagName !== 'STYLE';
-								});
-								if (children.length > 0) {
-									children[0].style.marginTop = '0';
-									children[children.length - 1].style.marginBottom = '0';
-								}
-							}
-						} catch (e) {
-							// Ignore cross-origin errors
-						}
-					});
-				});
-			}
-		});
+		if ( window.acf && window.acf.addFilter ) {
+			window.acf.addFilter( 'wysiwyg_tinymce_settings', function( settings, editorId ) {
+				var editorWrap = document.getElementById( 'wp-' + editorId + '-wrap' );
+				var isBasicToolbar = editorWrap && editorWrap.dataset.toolbar === 'basic';
+
+				settings.height = isBasicToolbar ? 110 : 200;
+				settings.wp_autoresize_on = false;
+
+				return settings;
+			} );
+		}
 	</script>
 	<?php
 }
 
-add_action( 'acf/input/admin_footer', 'apply_wysiwyg_modifications' );
-
+add_action( 'acf/input/admin_footer', 'devkit_set_acf_wysiwyg_height' );
 
 // MOVE MENU TO OWN MENU ITEM
 function move_menus_to_top_level() {
