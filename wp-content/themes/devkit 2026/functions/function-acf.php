@@ -1,5 +1,32 @@
 <?php
 
+/**
+ * Store ACF field groups, post types, taxonomies, and options pages in the theme.
+ *
+ * @return string
+ */
+function devkit_acf_json_save_path() {
+	return get_stylesheet_directory() . '/acf-json';
+}
+add_filter( 'acf/settings/save_json', 'devkit_acf_json_save_path' );
+
+/**
+ * Load version-controlled ACF definitions from the theme.
+ *
+ * @param array<int, string> $paths Existing ACF JSON load paths.
+ * @return array<int, string>
+ */
+function devkit_acf_json_load_paths( $paths ) {
+	$theme_path = devkit_acf_json_save_path();
+
+	if ( ! in_array( $theme_path, $paths, true ) ) {
+		$paths[] = $theme_path;
+	}
+
+	return $paths;
+}
+add_filter( 'acf/settings/load_json', 'devkit_acf_json_load_paths' );
+
 // Register ACF block types
 if ( function_exists( 'acf_register_block_type' ) ) {
 	add_action( 'acf/init', 'register_acf_block_types' );
